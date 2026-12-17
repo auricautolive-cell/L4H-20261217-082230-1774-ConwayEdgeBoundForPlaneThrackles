@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "graph of $n$ vertices",
+      "id": "vertices",
+      "lean_fragment": "Function.Injective p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "smooth curves",
+      "id": "arcs",
+      "lean_fragment": "ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (c i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exactly one point",
+      "id": "intersection",
+      "lean_fragment": "∃! z : ℝ × ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "distinct\ntangents",
+      "id": "tangent",
+      "lean_fragment": "deriv (c i) t ≠ r • deriv (c j) u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "cannot exceed $n$",
+      "id": "upper",
+      "lean_fragment": "drawing30 p a b c → m ≤ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3f00fb7e9adcd076bf3d043a9b6000fe9cbd2352",
+  "reading": {
+    "en": {
+      "contribution": "Can a plane thrackle have more edges than vertices?",
+      "credit": "The Open Problems Project credits John Conway with the conjecture in the late nineteen sixties.",
+      "motivation": "Start with a horizontal segment and a point below it. Join that point to both endpoints and to as many distinct interior points as needed. Extend each interior spoke past the segment. Counting the lower point and the tips gives as many vertices as edges. Can a drawing have more edges?",
+      "statement": "Every plane thrackle on $n$ vertices has at most $n$ edges.",
+      "title": "Conway’s edge bound for plane thrackles"
+    },
+    "zh": {
+      "contribution": "平面单交图的边数能否超过顶点数？",
+      "credit": "据 TOPP 记载，John Conway 于二十世纪六十年代末提出这一猜想。",
+      "motivation": "先画一条水平线段，在下方取一点，把它与线段的两个端点相连。再从下方这点向线段内任取的若干互异点连线，并让这些连线穿过水平线段后才终止。顶点只取下方的点和各条连线的另一端，恰好与边一样多。能否画出边更多的图？",
+      "statement": "任何有 $n$ 个顶点的平面单交图至多有 $n$ 条边。",
+      "title": "Conway 的平面单交图边数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-082230-1774-ConwayEdgeBoundForPlaneThrackles",
+  "review_scope": {
+    "boundary_cases": "The empty drawing satisfies the inequality for any order. A triangular drawing realizes equality on three vertices. The conjecture also covers disconnected drawings and isolated vertices.",
+    "correspondence": {
+      "conclusion": "Every plane thrackle on $n$ vertices has at most $n$ edges.",
+      "correspondence": "Each finite drawing has m distinct unordered edges and n distinct vertices. The target quantifies over every size and drawing and asserts the stated bound directly. A counterexample is a drawing with strictly more edges than vertices.",
+      "definitions": "The endpoints are ordered by label and their ordered pairs are unique. Injectivity on the closed interval makes unique parameter pairs equivalent to unique common points. Tangent vectors are nonzero and never proportional at a meeting. Only the interval is drawn. Smooth continuation beyond its endpoints imposes no global incidence conditions.",
+      "hypotheses": "Draw a finite simple graph with $n$ distinct vertices and $m$ edges in the real plane. Edges are regular smooth simple arcs avoiding vertices in their interiors. Each pair meets exactly once, with distinct tangent lines, including at shared endpoints.",
+      "reviewer": "site-review-5Ef6LtnVTzK17h3Zk500vsZM7KBQVb6EzgSRDQx1vHI",
+      "scope": "The closed parameter interval includes common endpoints. Distinct tangent lines are required there as well as at crossings. Multiple concurrent edges are allowed when every pair meets the printed condition. Extending regular arcs smoothly beyond the interval imposes no extra incidence restriction outside it.",
+      "source_statement": "Every plane thrackle on $n$ vertices has at most $n$ edges."
+    },
+    "dependencies": "Finite types, real arithmetic, smoothness and derivatives of curves in real product spaces.",
+    "domains": "Finite indices for vertices and edges, real parameters in the closed unit interval, real coordinate pairs in the plane.",
+    "nonvacuity": "Place any finite set of distinct points on a line and take no edges. A single segment also works when there are at least two vertices. Three noncollinear vertices joined as a triangle attain equality in Conway’s inequality.",
+    "preparer": "site-publication-3f00fb7e9adcd076bf3d043a9b6000fe9cbd2352",
+    "reviewer": "site-review-5Ef6LtnVTzK17h3Zk500vsZM7KBQVb6EzgSRDQx1vHI",
+    "source_sha256": "813b9c535565bea150f5b93873b7027b4a4f19525f22f5087241753ded0e8b77",
+    "target_digest": "54946c1501f0fac63676b586a5671eb0d54ac69398c9a9422d8145c89836193f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "John Conway"
+    ],
+    "locator": "Problem 30, Status, Conway inequality",
+    "path": "README.md",
+    "prior_credit": "The Open Problems Project credits John Conway with the conjecture in the late nineteen sixties.",
+    "revision": "3f00fb7e9adcd076bf3d043a9b6000fe9cbd2352",
+    "sha256": "813b9c535565bea150f5b93873b7027b4a4f19525f22f5087241753ded0e8b77"
+  },
+  "source_digest": "813b9c535565bea150f5b93873b7027b4a4f19525f22f5087241753ded0e8b77",
+  "sources": {
+    "README.md": {
+      "sha256": "813b9c535565bea150f5b93873b7027b4a4f19525f22f5087241753ded0e8b77"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Calculus.ContDiff.Basic\nimport Mathlib.Analysis.Calculus.Deriv.Basic\n\nabbrev P30 := ℝ × ℝ\n\ndef drawing30 {n m : ℕ} (p : Fin n → P30) (a b : Fin m → Fin n)\n    (c : Fin m → ℝ → P30) : Prop :=\n  Function.Injective p ∧ (∀ i, a i < b i) ∧\n  Function.Injective (fun i => (a i, b i)) ∧\n  (∀ i, c i 0 = p (a i) ∧ c i 1 = p (b i) ∧\n    ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (c i) ∧ Set.InjOn (c i) (Set.Icc 0 1) ∧\n    (∀ t ∈ Set.Icc (0 : ℝ) 1, deriv (c i) t ≠ 0) ∧\n    ∀ t ∈ Set.Ioo (0 : ℝ) 1, ∀ v, c i t ≠ p v) ∧\n  ∀ i j, i ≠ j →\n    (∃! z : ℝ × ℝ, z.1 ∈ Set.Icc (0 : ℝ) 1 ∧ z.2 ∈ Set.Icc (0 : ℝ) 1 ∧\n      c i z.1 = c j z.2) ∧\n    ∀ t ∈ Set.Icc (0 : ℝ) 1, ∀ u ∈ Set.Icc (0 : ℝ) 1, c i t = c j u →\n      ∀ r : ℝ, deriv (c i) t ≠ r • deriv (c j) u\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ) (p : Fin n → P30) (a b : Fin m → Fin n) (c : Fin m → ℝ → P30),\n    drawing30 p a b c → m ≤ n",
+    "state": "preparing",
+    "target_digest": "54946c1501f0fac63676b586a5671eb0d54ac69398c9a9422d8145c89836193f"
+  },
+  "target_id": "proposition"
+}
