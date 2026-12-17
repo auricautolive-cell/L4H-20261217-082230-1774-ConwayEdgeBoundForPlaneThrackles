@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-082230-1774-ConwayEdgeBoundForPlaneThrackles",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "54946c1501f0fac63676b586a5671eb0d54ac69398c9a9422d8145c89836193f",
+      "source": {
+        "revision": "3f00fb7e9adcd076bf3d043a9b6000fe9cbd2352",
+        "path": "README.md",
+        "sha256": "813b9c535565bea150f5b93873b7027b4a4f19525f22f5087241753ded0e8b77",
+        "authors": [
+          "John Conway"
+        ],
+        "locator": "Problem 30, Status, Conway inequality",
+        "prior_credit": "The Open Problems Project credits John Conway with the conjecture in the late nineteen sixties."
+      },
+      "reading": {
+        "en": {
+          "statement": "Every plane thrackle on $n$ vertices has at most $n$ edges.",
+          "title": "Conway’s edge bound for plane thrackles",
+          "value": "The conjecture puts a universal limit on the number of edges in drawings with a single transverse meeting per pair."
+        },
+        "zh": {
+          "statement": "任何有 $n$ 个顶点的平面单交图至多有 $n$ 条边。",
+          "title": "Conway 的平面单交图边数猜想",
+          "value": "该猜想要求每两条边只相交一次且切线不同的平面画法都满足同一条边数上界。"
+        }
+      }
+    }
+  }
 }
