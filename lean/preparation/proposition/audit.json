@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "零个顶点时单射条件自动成立。",
+      "clause": "vertices",
+      "conclusion": "全称结论要求每幅单交图的边数都不超过顶点数。",
+      "definitions": "每个顶点的编号映到互不相同的平面点。",
+      "dependencies": "正则参数化与闭区间上的单射保证每个交点确定唯一参数对。",
+      "hypotheses": "端点严格递增且端点对不重复，弧的内部避开所有顶点。",
+      "nonvacuity": "取三个不共线的点并画出三条线段，每对边只在公共端点相交。",
+      "quantifiers": "遍历自然数顶点数与边数，以及全部符合条件的平面画法。",
+      "scope_and_credit": "原页将此上界归于 Conway，有限阶验证只提供部分结果。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零和一两个端点分别对应不同编号的顶点。",
+      "clause": "arcs",
+      "conclusion": "全称结论要求每幅单交图的边数都不超过顶点数。",
+      "definitions": "实参数曲线光滑且在闭单位区间正则单射。",
+      "dependencies": "正则参数化与闭区间上的单射保证每个交点确定唯一参数对。",
+      "hypotheses": "端点严格递增且端点对不重复，弧的内部避开所有顶点。",
+      "nonvacuity": "取三个不共线的点并画出三条线段，每对边只在公共端点相交。",
+      "quantifiers": "遍历自然数顶点数与边数，以及全部符合条件的平面画法。",
+      "scope_and_credit": "原页将此上界归于 Conway，有限阶验证只提供部分结果。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "共端点的两边已经相交，不能再有内部交点。",
+      "clause": "intersection",
+      "conclusion": "全称结论要求每幅单交图的边数都不超过顶点数。",
+      "definitions": "两条不同边用唯一参数对刻画唯一交点。",
+      "dependencies": "正则参数化与闭区间上的单射保证每个交点确定唯一参数对。",
+      "hypotheses": "端点严格递增且端点对不重复，弧的内部避开所有顶点。",
+      "nonvacuity": "取三个不共线的点并画出三条线段，每对边只在公共端点相交。",
+      "quantifiers": "遍历自然数顶点数与边数，以及全部符合条件的平面画法。",
+      "scope_and_credit": "原页将此上界归于 Conway，有限阶验证只提供部分结果。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "负标量同样会使切线重合，条件也排除这种情况。",
+      "clause": "tangent",
+      "conclusion": "全称结论要求每幅单交图的边数都不超过顶点数。",
+      "definitions": "排除任意实标量倍数，保证两条切线方向不同。",
+      "dependencies": "正则参数化与闭区间上的单射保证每个交点确定唯一参数对。",
+      "hypotheses": "端点严格递增且端点对不重复，弧的内部避开所有顶点。",
+      "nonvacuity": "取三个不共线的点并画出三条线段，每对边只在公共端点相交。",
+      "quantifiers": "遍历自然数顶点数与边数，以及全部符合条件的平面画法。",
+      "scope_and_credit": "原页将此上界归于 Conway，有限阶验证只提供部分结果。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两个顶点的简单图至多有一条边，三角形可取三边。",
+      "clause": "upper",
+      "conclusion": "全称结论要求每幅单交图的边数都不超过顶点数。",
+      "definitions": "所有可行的边数都必须满足给定的上界。",
+      "dependencies": "正则参数化与闭区间上的单射保证每个交点确定唯一参数对。",
+      "hypotheses": "端点严格递增且端点对不重复，弧的内部避开所有顶点。",
+      "nonvacuity": "取三个不共线的点并画出三条线段，每对边只在公共端点相交。",
+      "quantifiers": "遍历自然数顶点数与边数，以及全部符合条件的平面画法。",
+      "scope_and_credit": "原页将此上界归于 Conway，有限阶验证只提供部分结果。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4e064a1dcef3276ce21b320a9ced82e2db3d5031f85c21e25551c90b8c253d9b",
+  "repository": "lean4human/L4H-20261217-082230-1774-ConwayEdgeBoundForPlaneThrackles",
+  "reviewer_operation": "site-review-5Ef6LtnVTzK17h3Zk500vsZM7KBQVb6EzgSRDQx1vHI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原页状态一节直接提出边数不超过顶点数。题面量化所有合规画法，并未把十六点以内的验证当作全称证明。 中英文题面与原文一致，唯一交点包括端点，非零导数与排除共线共同刻画切线限制。",
+  "source_digest": "813b9c535565bea150f5b93873b7027b4a4f19525f22f5087241753ded0e8b77",
+  "target_id": "proposition"
+}

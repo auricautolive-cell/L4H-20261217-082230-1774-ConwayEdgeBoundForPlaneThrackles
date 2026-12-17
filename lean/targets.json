@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "54946c1501f0fac63676b586a5671eb0d54ac69398c9a9422d8145c89836193f",
-      "source": {
-        "revision": "3f00fb7e9adcd076bf3d043a9b6000fe9cbd2352",
-        "path": "README.md",
-        "sha256": "813b9c535565bea150f5b93873b7027b4a4f19525f22f5087241753ded0e8b77",
-        "authors": [
-          "John Conway"
-        ],
-        "locator": "Problem 30, Status, Conway inequality",
-        "prior_credit": "The Open Problems Project credits John Conway with the conjecture in the late nineteen sixties."
-      },
       "reading": {
         "en": {
           "statement": "Every plane thrackle on $n$ vertices has at most $n$ edges.",
@@ -35,7 +23,43 @@
           "title": "Conway 的平面单交图边数猜想",
           "value": "该猜想要求每两条边只相交一次且切线不同的平面画法都满足同一条边数上界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The empty drawing satisfies the inequality for any order. A triangular drawing realizes equality on three vertices. The conjecture also covers disconnected drawings and isolated vertices.",
+        "correspondence": {
+          "conclusion": "Every plane thrackle on $n$ vertices has at most $n$ edges.",
+          "correspondence": "Each finite drawing has m distinct unordered edges and n distinct vertices. The target quantifies over every size and drawing and asserts the stated bound directly. A counterexample is a drawing with strictly more edges than vertices.",
+          "definitions": "The endpoints are ordered by label and their ordered pairs are unique. Injectivity on the closed interval makes unique parameter pairs equivalent to unique common points. Tangent vectors are nonzero and never proportional at a meeting. Only the interval is drawn. Smooth continuation beyond its endpoints imposes no global incidence conditions.",
+          "hypotheses": "Draw a finite simple graph with $n$ distinct vertices and $m$ edges in the real plane. Edges are regular smooth simple arcs avoiding vertices in their interiors. Each pair meets exactly once, with distinct tangent lines, including at shared endpoints.",
+          "reviewer": "site-review-5Ef6LtnVTzK17h3Zk500vsZM7KBQVb6EzgSRDQx1vHI",
+          "scope": "The closed parameter interval includes common endpoints. Distinct tangent lines are required there as well as at crossings. Multiple concurrent edges are allowed when every pair meets the printed condition. Extending regular arcs smoothly beyond the interval imposes no extra incidence restriction outside it.",
+          "source_statement": "Every plane thrackle on $n$ vertices has at most $n$ edges."
+        },
+        "dependencies": "Finite types, real arithmetic, smoothness and derivatives of curves in real product spaces.",
+        "domains": "Finite indices for vertices and edges, real parameters in the closed unit interval, real coordinate pairs in the plane.",
+        "evidence": {
+          "audit_sha256": "039214bcdc7c012cfc02a6d748a5ddac014567e0fbf4f30562c52dd0911b1bb7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4e064a1dcef3276ce21b320a9ced82e2db3d5031f85c21e25551c90b8c253d9b"
+        },
+        "nonvacuity": "Place any finite set of distinct points on a line and take no edges. A single segment also works when there are at least two vertices. Three noncollinear vertices joined as a triangle attain equality in Conway’s inequality.",
+        "preparer": "site-publication-3f00fb7e9adcd076bf3d043a9b6000fe9cbd2352",
+        "reviewer": "site-review-5Ef6LtnVTzK17h3Zk500vsZM7KBQVb6EzgSRDQx1vHI",
+        "source_sha256": "813b9c535565bea150f5b93873b7027b4a4f19525f22f5087241753ded0e8b77",
+        "target_digest": "54946c1501f0fac63676b586a5671eb0d54ac69398c9a9422d8145c89836193f"
+      },
+      "source": {
+        "authors": [
+          "John Conway"
+        ],
+        "locator": "Problem 30, Status, Conway inequality",
+        "path": "README.md",
+        "prior_credit": "The Open Problems Project credits John Conway with the conjecture in the late nineteen sixties.",
+        "revision": "3f00fb7e9adcd076bf3d043a9b6000fe9cbd2352",
+        "sha256": "813b9c535565bea150f5b93873b7027b4a4f19525f22f5087241753ded0e8b77"
+      },
+      "state": "ready",
+      "target_digest": "54946c1501f0fac63676b586a5671eb0d54ac69398c9a9422d8145c89836193f"
     }
   }
 }
