@@ -1,0 +1,114 @@
+--- a/ThrackleFormula/Theorem.lean
++++ b/ThrackleFormula/Theorem.lean
+@@ -32 +32 @@
+-  { clauses := c.clauses.map (fun cl => cl.map (fun l => (l.natAbs - 1, decide (l > 0)))) }
++  { clauses := c.clauses.map (fun cl => CNF.Clause.ofLiterals (cl.map (fun l => (l.natAbs - 1, decide (l > 0))))) }
+@@ -50 +50 @@
+-  rw [List.any_map, List.any_eq_true]
++  rw [CNF.Clause.literals_ofLiterals, List.any_map, List.any_eq_true]
+--- a/ThrackleFormula/Stream.lean
++++ b/ThrackleFormula/Stream.lean
+@@ -17,0 +18,4 @@
++import Std.Tactic.BVDecide.LRAT.Internal.Add
++import Std.Tactic.BVDecide.LRAT.Internal.Delete
++import Std.Tactic.BVDecide.LRAT.Internal.Empty
++import Std.Tactic.BVDecide.LRAT.Internal.Rat
+@@ -24,7 +28,4 @@
+-/-- The clause set of the library's checker in the middle of a check.  `goal` is what the check is
+-for; `back` says that the goal follows once the present clause set is known to have no solution. -/
+-structure State (n : Nat) (goal : Prop) where
+-  f : DefaultFormula n
+-  rup : Formula.ReadyForRupAdd f
+-  rat : Formula.ReadyForRatAdd f
+-  back : Unsatisfiable (PosFin n) f → goal
++/-- The live clause set and a proof that unsatisfiability transports to the initial formula. -/
++structure State (_ : Nat) (goal : Prop) where
++  f : Internal.State
++  back : f.toCNF.Unsat → goal
+@@ -32 +33 @@
+-/-- The start: the clauses of `cnf`, as the library's checker stores them. -/
++/-- The initial clause set. -/
+@@ -34,4 +35,2 @@
+-  f := CNF.convertLRAT cnf
+-  rup := CNF.convertLRAT_readyForRupAdd cnf
+-  rat := CNF.convertLRAT_readyForRatAdd cnf
+-  back := CNF.unsat_of_convertLRAT_unsat cnf
++  f := Internal.State.ofCNF cnf
++  back := fun h => by simpa using h
+@@ -39 +37,0 @@
+-/-- What one step leads to. -/
+@@ -41 +38,0 @@
+-  /-- The step was accepted; the check goes on with the new clause set. -/
+@@ -43 +39,0 @@
+-  /-- The empty clause was derived: the goal holds. -/
+@@ -45 +40,0 @@
+-  /-- The step was not accepted. -/
+@@ -48,3 +43,7 @@
+-/-- One step of a proof, performed with the functions of the library's checker.  A step that the
+-library's checker does not accept, or whose literals are not variables of the formula, is
+-`rejected`. -/
++private def convertClause (clause : Array Int) : CNF.Clause Nat :=
++  .ofLiterals <| clause.toList.filterMap fun i =>
++    if i > 0 then some (i.natAbs - 1, true)
++    else if i < 0 then some (i.natAbs - 1, false)
++    else none
++
++/-- Run the same individual step checks as the Lean 4.35 LRAT checker. -/
+@@ -52,27 +51,5 @@
+-  match intActionToDefaultClauseAction n a with
+-  | none => .rejected
+-  | some (.addEmpty _ hints) =>
+-    match h : Formula.performRupAdd s.f Clause.empty hints with
+-    | (_, true) => .unsat (s.back (addEmptyCaseSound s.f s.rup hints (by rw [h])))
+-    | (_, false) => .rejected
+-  | some (.addRup _ c hints) =>
+-    match h : Formula.performRupAdd s.f c hints with
+-    | (f', true) =>
+-      have e : f' = Formula.insert s.f c := Formula.rupAdd_result s.f c hints f' s.rup h
+-      .next { f := f'
+-              rup := e ▸ Formula.readyForRupAdd_insert s.f c s.rup
+-              rat := e ▸ Formula.readyForRatAdd_insert s.f c s.rat
+-              back := fun hu =>
+-                s.back ((liff_unsat _ _ (Formula.rupAdd_sound s.f c hints f' s.rup h)).mpr hu) }
+-    | (_, false) => .rejected
+-  | some (.addRat _ c pivot hints ratHints) =>
+-    if hp : pivot ∈ Clause.toList c then
+-      match h : Formula.performRatAdd s.f c pivot hints ratHints with
+-      | (f', true) =>
+-        have e : f' = Formula.insert s.f c := Formula.ratAdd_result s.f c pivot hints ratHints f' s.rat hp h
+-        .next { f := f'
+-                rup := e ▸ Formula.readyForRupAdd_insert s.f c s.rup
+-                rat := e ▸ Formula.readyForRatAdd_insert s.f c s.rat
+-                back := fun hu =>
+-                  s.back ((Formula.ratAdd_sound s.f c pivot hints ratHints f' s.rat hp h).mpr hu) }
+-      | (_, false) => .rejected
++  match a with
++  | .addEmpty _ hints =>
++    if h : s.f.checkEmpty hints then
++      .unsat (s.back (CNF.unsat_of_entails_clause_unsat
++        (h1 := by simp) (Internal.State.entails_clause_empty_of_checkEmpty h)))
+@@ -80,5 +57,19 @@
+-  | some (.del ids) =>
+-    .next { f := Formula.delete s.f ids
+-            rup := Formula.readyForRupAdd_delete s.f ids s.rup
+-            rat := Formula.readyForRatAdd_delete s.f ids s.rat
+-            back := fun hu => s.back (limplies_unsat _ _ Formula.limplies_delete hu) }
++  | .addRup _ clause hints =>
++    let c := convertClause clause
++    if h : s.f.checkRup c hints then
++      .next { f := s.f.add c
++              back := fun hu => s.back (CNF.unsat_of_entails_unsat
++                (h1 := hu) (Internal.State.entails_add_of_entails_clause
++                  (Internal.State.entails_clause_of_checkRup h))) }
++    else .rejected
++  | .addRat _ clause pivot hints ratHints =>
++    let c := convertClause clause
++    if h : s.f.checkRat c ⟨pivot.1 - 1, pivot.2⟩ hints ratHints then
++      .next { f := s.f.add c
++              back := fun hu => s.back (CNF.unsat_of_forall_exists
++                (fun _ ha => Internal.State.unsat_of_unsat_of_checkRat h ha) hu) }
++    else .rejected
++  | .del ids =>
++    .next { f := s.f.deleteMany ids
++            back := fun hu => s.back (CNF.unsat_of_entails_unsat
++              (h1 := hu) Internal.State.entails_deleteMany) }

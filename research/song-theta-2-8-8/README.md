@@ -8,10 +8,14 @@ The kernel verifies that each symmetry maps an admissible crossing pattern to an
 
 Use Lean 4.35.0 in a Lake workspace pinned to Mathlib commit `56a005855ea17e0b0958f73ec801ae140b0a1679` with its dependencies built. Check out Filković's source repository at `80fed7267f0df626ac98b610164c63117e195310`. Download Song's full archive using the verification guide and extract the seven CNF and LRAT pairs into one directory. [Download guide](https://zenodo.org/records/24785780)
 
+The script takes a temporary copy of Filković's pinned sources and applies `lean-4.35.0.patch`. The patch uses the clause representation and LRAT checking functions shipped with Lean 4.35.0. It leaves the formula generator and certificate reader unchanged.
+
 Run the following from this directory. Supply three absolute paths. The final line reports the exclusion after all seven branches return unsatisfiability.
 
 ```sh
 sh replay.sh /path/to/lake-workspace /path/to/ctc /path/to/certificates
 ```
+
+Pass `--build-only` before the three paths to compile the proof and checker without reading the certificate files.
 
 The frozen Conway conjecture still requires the other census entries and the reduction from drawings to the census. The files in this supplement are research contributions to that problem. Original code and prose in this directory are shared under CC BY 4.0. The imported formalization and checker from Filković retain their upstream MIT license. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Upstream source and license](https://github.com/trivial-si/ctc/tree/80fed7267f0df626ac98b610164c63117e195310)

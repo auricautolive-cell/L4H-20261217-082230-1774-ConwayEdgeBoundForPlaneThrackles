@@ -57,13 +57,11 @@ private def replay (directory : System.FilePath) :
       certificates branch (by cases branch <;> simp [parts])
     return .verified (no_pattern_of_branch_unsat all)
 
-private def run : IO Unit := do
+def run : IO Unit := do
   let some dir ← IO.getEnv "SONG_CERTIFICATE_DIR" | throw (IO.userError "Missing certificate directory")
   match ← replay (System.FilePath.mk dir) with
   | .verified _ => IO.println "VERIFIED theta_2_8_8_rot1: no satisfying pattern"
   | .notVerified why => throw (IO.userError why)
-
-#eval run
 
 end SongTheta
 end Thrackle
